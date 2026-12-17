@@ -1,0 +1,44 @@
+{
+  "concept_id": "computer-science.algorithms.algorithm-design",
+  "version": "0.1.0",
+  "execution_status": {
+    "research_sandbox_executed": true,
+    "sandbox_environment": "Python 3.11.8 Linux-4.19.0-gvisor-x86_64",
+    "sandbox_passed": 28,
+    "sandbox_total": 28,
+    "standalone_repo_ci_executed": false
+  },
+  "numerical_tolerance_policy": {
+    "all_tests": "Exact discrete equality required (abs_tol = 0, rel_tol = 0)."
+  },
+  "test_cases": [
+    {"id": "alg-01", "category": "normal_duplicates", "function": "find_maximum_with_invariant", "inputs": {"values": [3, 1, 9, 4, 9, 2]}, "expected": [9, 2], "reference": "First maximum occurrence"},
+    {"id": "alg-02", "category": "single_element", "function": "find_maximum_with_invariant", "inputs": {"values": [-42]}, "expected": [-42, 0]},
+    {"id": "alg-03", "category": "boundary_negative", "function": "find_maximum_with_invariant", "inputs": {"values": [-10, -3, -25, -3]}, "expected": [-3, 1]},
+    {"id": "alg-04", "category": "already_sorted", "function": "find_maximum_with_invariant", "inputs": {"values": [1, 2, 3, 4, 5]}, "expected": [5, 4]},
+    {"id": "alg-05", "category": "reverse_sorted", "function": "find_maximum_with_invariant", "inputs": {"values": [5, 4, 3, 2, 1]}, "expected": [5, 0]},
+    {"id": "alg-06", "category": "empty_invalid", "function": "find_maximum_with_invariant", "inputs": {"values": []}, "expected_exception": "ValueError"},
+    {"id": "alg-07", "category": "invalid_nan", "function": "find_maximum_with_invariant", "inputs": {"values": [1.0, "nan"]}, "expected_exception": "TypeError"},
+    {"id": "alg-08", "category": "normal", "function": "euclidean_gcd_iterative", "inputs": {"a": 252, "b": 105}, "expected": {"gcd": 21, "steps": 3, "trace": [[252, 105], [105, 42], [42, 21], [21, 0]]}, "reference": "math.gcd(252, 105) == 21"},
+    {"id": "alg-09", "category": "normal_coprime", "function": "euclidean_gcd_iterative", "inputs": {"a": 17, "b": 31}, "expected_gcd": 1},
+    {"id": "alg-10", "category": "boundary_zero", "function": "euclidean_gcd_iterative", "inputs": {"a": 0, "b": 19}, "expected_gcd": 19},
+    {"id": "alg-11", "category": "invalid_both_zero", "function": "euclidean_gcd_iterative", "inputs": {"a": 0, "b": 0}, "expected_exception": "ValueError"},
+    {"id": "alg-12", "category": "invalid_negative", "function": "euclidean_gcd_iterative", "inputs": {"a": -4, "b": 8}, "expected_exception": "ValueError"},
+    {"id": "alg-13", "category": "normal", "function": "euclidean_gcd_recursive", "inputs": {"a": 252, "b": 105}, "expected": 21},
+    {"id": "alg-14", "category": "boundary_fibonacci_worst", "function": "euclidean_gcd_iterative", "inputs": {"a": 89, "b": 55}, "expected": {"gcd": 1, "steps": 9}},
+    {"id": "alg-15", "category": "normal", "function": "fast_power_iterative", "inputs": {"base": 2, "exponent": 13}, "expected": 8192, "reference": "2**13"},
+    {"id": "alg-16", "category": "normal", "function": "fast_power_divide_and_conquer", "inputs": {"base": 3, "exponent": 10}, "expected": 59049, "reference": "3**10"},
+    {"id": "alg-17", "category": "boundary", "function": "fast_power_iterative", "inputs": {"base": 7, "exponent": 0}, "expected": 1},
+    {"id": "alg-18", "category": "boundary", "function": "fast_power_divide_and_conquer", "inputs": {"base": 0, "exponent": 0}, "expected": 1},
+    {"id": "alg-19", "category": "normal_negative_base", "function": "fast_power_iterative", "inputs": {"base": -2, "exponent": 5}, "expected": -32},
+    {"id": "alg-20", "category": "invalid", "function": "fast_power_iterative", "inputs": {"base": 2, "exponent": -1}, "expected_exception": "ValueError"},
+    {"id": "alg-21", "category": "boundary", "function": "factorial_recursive", "inputs": {"n": 0}, "expected": 1},
+    {"id": "alg-22", "category": "normal", "function": "factorial_recursive", "inputs": {"n": 6}, "expected": 720, "reference": "math.factorial(6)"},
+    {"id": "alg-23", "category": "invalid", "function": "factorial_recursive", "inputs": {"n": -1}, "expected_exception": "ValueError"},
+    {"id": "alg-24", "category": "invalid_bound", "function": "factorial_recursive", "inputs": {"n": 101}, "expected_exception": "ValueError"},
+    {"id": "alg-25", "category": "empty", "function": "divide_and_conquer_sum", "inputs": {"values": []}, "expected": 0},
+    {"id": "alg-26", "category": "single_element", "function": "divide_and_conquer_sum", "inputs": {"values": [42]}, "expected": 42},
+    {"id": "alg-27", "category": "normal_duplicates", "function": "divide_and_conquer_sum", "inputs": {"values": [4, -1, 7, 7, 3]}, "expected": 20},
+    {"id": "alg-28", "category": "invalid", "function": "divide_and_conquer_sum", "inputs": {"values": [1, "x"]}, "expected_exception": "TypeError"}
+  ]
+}

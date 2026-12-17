@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.1.0",
+  "id": "computer-science.algorithms.algorithm-design",
+  "title": "Algorithm Design and Correctness",
+  "domain": "computer-science",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "computer-science.fundamentals.representation"
+  ],
+  "learning_objectives": [
+    "Formulate computational problems precisely using input domains, preconditions, postconditions, and verifiable output predicates.",
+    "Distinguish an abstract algorithm from its concrete programming-language implementation and from finite empirical test results.",
+    "Express sequential, conditional, iterative, recursive, and divide-and-conquer procedures cleanly in machine-independent pseudocode.",
+    "Construct and prove loop invariants (initialization, maintenance, termination) and well-founded termination variants.",
+    "Differentiate partial correctness from total correctness and apply weak and strong mathematical induction to prove algorithmic correctness."
+  ],
+  "assumptions": [
+    "Algorithms operate over well-defined discrete input domains specified by explicit preconditions.",
+    "Pseudocode statements execute deterministically on an abstract sequential machine without concurrency or hardware faults.",
+    "Integer arithmetic in abstract correctness proofs refers to exact mathematical integers (Z), whereas fixed-width overflow in concrete implementations must be verified separately."
+  ],
+  "equations": [
+    {
+      "latex": "\\{P\\}\\; S\\; \\{Q\\}",
+      "symbols": [
+        {"symbol": "P", "meaning": "precondition predicate holding before execution", "unit": "boolean"},
+        {"symbol": "S", "meaning": "algorithmic statement or program block", "unit": "dimensionless"},
+        {"symbol": "Q", "meaning": "postcondition predicate guaranteed upon termination", "unit": "boolean"}
+      ]
+    },
+    {
+      "latex": "\\gcd(a, b) = \\gcd(b, a \\bmod b) \\quad (b > 0)",
+      "symbols": [
+        {"symbol": "a", "meaning": "non-negative integer dividend", "unit": "dimensionless"},
+        {"symbol": "b", "meaning": "positive integer divisor", "unit": "dimensionless"}
+      ]
+    },
+    {
+      "latex": "a^n = \\begin{cases} 1 & n = 0 \\\\ (a^{\\lfloor n/2 \\rfloor})^2 & n > 0,\\; n \\text{ even} \\\\ a \\cdot (a^{\\lfloor n/2 \\rfloor})^2 & n > 0,\\; n \\text{ odd} \\end{cases}",
+      "symbols": [
+        {"symbol": "a", "meaning": "integer base", "unit": "dimensionless"},
+        {"symbol": "n", "meaning": "non-negative integer exponent", "unit": "dimensionless"}
+      ]
+    }
+  ],
+  "references": [
+    "cormen2022introduction",
+    "knuth1997taocp1",
+    "floyd1967assigning",
+    "hoare1969axiomatic",
+    "mit6006s2020",
+    "lehman2015mathcs",
+    "erickson2019algorithms",
+    "black2020dads",
+    "cs2023curricula"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Preliminary research draft; independent human scientific review and formal rights clearance are pending.",
+      "Official validation against commit 16d090220a187edf243872b5ce0cd663b1ad7dd5 concept.schema.v1.1.0.json and AZWORXSCIENCE/core/validator.py has not been executed.",
+      "Standalone exported repository files have not yet been executed in CI; 28 sandbox checks ran in Python 3.11.8 Linux x86_64."
+    ]
+  },
+  "evidence": [
+    "evidence.md",
+    "examples.py",
+    "test_cases.json"
+  ]
+}

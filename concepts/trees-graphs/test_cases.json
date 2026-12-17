@@ -1,0 +1,36 @@
+{
+  "concept_id": "computer-science.data-structures.trees-graphs",
+  "version": "0.1.0",
+  "execution_status": {
+    "research_sandbox_executed": true,
+    "sandbox_environment": "Python 3.11.8 Linux-4.19.0-gvisor-x86_64",
+    "sandbox_passed": 22,
+    "sandbox_total": 22,
+    "standalone_repo_ci_executed": false
+  },
+  "traversal_determinism_policy": "Neighbors are iterated in sorted lexicographical order; both reachable vertex sets and exact traversal orders are verified.",
+  "test_cases": [
+    {"id": "tg-01", "category": "normal_bfs", "graph": "campus_undirected", "start": "A", "expected": {"order": ["A", "B", "C", "D", "E", "F"], "distances": {"A": 0, "B": 1, "C": 1, "D": 2, "E": 2, "F": 2}, "reachable": ["A", "B", "C", "D", "E", "F"]}},
+    {"id": "tg-02", "category": "normal_dfs", "graph": "campus_undirected", "start": "A", "expected": {"order": ["A", "B", "D", "E", "F", "C"], "reachable": ["A", "B", "C", "D", "E", "F"]}},
+    {"id": "tg-03", "category": "cycle_undirected", "graph": "campus_undirected", "operation": "has_cycle", "expected": true},
+    {"id": "tg-04", "category": "matrix_symmetry", "graph": "campus_undirected", "operation": "to_adjacency_matrix_symmetric", "expected": true},
+    {"id": "tg-05", "category": "disconnected_graph", "graph": "island_network", "operation": "connected_components", "expected": [["I1", "I2", "I3"], ["I4", "I5"], ["I6"]]},
+    {"id": "tg-06", "category": "disconnected_bfs", "graph": "island_network", "start": "I1", "expected": {"order": ["I1", "I2", "I3"], "distances": {"I1": 0, "I2": 1, "I3": 2}, "reachable": ["I1", "I2", "I3"]}},
+    {"id": "tg-07", "category": "disconnected_forest", "graph": "island_network", "operation": "has_cycle", "expected": false},
+    {"id": "tg-08", "category": "directed_dag", "graph": "weighted_task_dag", "operation": "has_cycle", "expected": false},
+    {"id": "tg-09", "category": "invalid_directed_components", "graph": "weighted_task_dag", "operation": "connected_components", "expected_exception": "ValueError"},
+    {"id": "tg-10", "category": "directed_cycle", "graph": "directed_3_cycle_PQR", "operation": "has_cycle", "expected": true},
+    {"id": "tg-11", "category": "invalid_missing_vertex", "graph": "campus_undirected", "operation": "bfs('Z')", "expected_exception": "KeyError"},
+    {"id": "tg-12", "category": "invalid_empty_vertex", "graph": "campus_undirected", "operation": "add_vertex('')", "expected_exception": "ValueError"},
+    {"id": "tg-13", "category": "balanced_bst", "inputs": [4, 2, 6, 1, 3, 5, 7], "expected": {"preorder": [4, 2, 1, 3, 6, 5, 7], "inorder": [1, 2, 3, 4, 5, 6, 7], "postorder": [1, 3, 2, 5, 7, 6, 4], "height": 2, "depth_3": 2, "invariant": true}},
+    {"id": "tg-14", "category": "bst_duplicate", "inputs": "insert(4) on balanced BST", "expected": {"inserted": false, "size": 7}},
+    {"id": "tg-15", "category": "unbalanced_skewed_bst", "inputs": [1, 2, 3, 4, 5, 6, 7], "expected": {"height": 6, "inorder": [1, 2, 3, 4, 5, 6, 7], "invariant": true}},
+    {"id": "tg-16", "category": "empty_bst", "inputs": [], "expected": {"height": -1, "inorder": [], "contains_5": false}},
+    {"id": "tg-17", "category": "single_bst", "inputs": [42], "expected": {"height": 0, "depth_42": 0, "preorder": [42]}},
+    {"id": "tg-18", "category": "invalid_bst_depth", "inputs": "depth(99) on balanced BST", "expected_exception": "KeyError"},
+    {"id": "tg-19", "category": "heap_duplicates", "inputs": [7, 2, 9, 2, -3, 5, 0, 5], "expected": [-3, 0, 2, 2, 5, 5, 7, 9], "reference": "Python heapq.heapify + heappop"},
+    {"id": "tg-20", "category": "empty_heap_invalid", "inputs": [], "operation": "pop()", "expected_exception": "IndexError"},
+    {"id": "tg-21", "category": "single_heap", "inputs": [11], "expected": [11]},
+    {"id": "tg-22", "category": "heap_push_pop", "inputs": [10, 4, 15, 1, 7], "expected": {"peek_before": 1, "popped": 1, "peek_after": 4}}
+  ]
+}

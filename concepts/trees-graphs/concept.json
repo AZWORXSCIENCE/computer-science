@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.1.0",
+  "id": "computer-science.data-structures.trees-graphs",
+  "title": "Trees and Graphs",
+  "domain": "computer-science",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "computer-science.data-structures.linear"
+  ],
+  "learning_objectives": [
+    "Model pairwise relational systems as directed or undirected, weighted or unweighted graphs G = (V, E) and represent them via adjacency lists and adjacency matrices.",
+    "Define and analyze paths, cycles, connected components, trees, rooted trees, depth, and height.",
+    "Distinguish general binary trees from binary search trees (BSTs) and contrast balanced tree height Theta(log n) against degenerate unbalanced height Theta(n).",
+    "Execute and prove properties of preorder, inorder, and postorder tree traversals as well as Breadth-First Search (BFS) and Depth-First Search (DFS).",
+    "Explain binary heap structure, zero-based array index mapping, and heap-order invariants for priority queues.",
+    "Derive time and space complexities of graph representations and traversals and identify structural invariants and limitations."
+  ],
+  "assumptions": [
+    "Graphs are finite with non-empty string vertex labels; neighbor exploration in deterministic implementations follows lexicographical vertex order.",
+    "Tree height is measured in edges (empty tree = -1, single-node tree = 0); root depth = 0.",
+    "Binary search trees enforce strict global subtree ordering (all keys in left subtree < node.key < all keys in right subtree) with duplicate insertions rejected.",
+    "Binary min-heaps follow zero-based array indexing (parent = floor((k-1)/2), left = 2k+1, right = 2k+2) consistent with Python heapq."
+  ],
+  "equations": [
+    {
+      "latex": "\\sum_{v \\in V} \\deg(v) = 2|E|",
+      "symbols": [
+        {"symbol": "V", "meaning": "finite vertex set of an undirected graph", "unit": "vertices"},
+        {"symbol": "E", "meaning": "finite edge set of an undirected graph", "unit": "edges"},
+        {"symbol": "\\deg(v)", "meaning": "degree (incident edge count) of vertex v", "unit": "edges"}
+      ]
+    },
+    {
+      "latex": "T_{\\mathrm{BFS/DFS}} = \\Theta(|V| + |E|)",
+      "symbols": [
+        {"symbol": "T_{\\mathrm{BFS/DFS}}", "meaning": "traversal time using adjacency lists", "unit": "operations"},
+        {"symbol": "|V|", "meaning": "number of vertices", "unit": "vertices"},
+        {"symbol": "|E|", "meaning": "number of edges", "unit": "edges"}
+      ]
+    },
+    {
+      "latex": "\\lfloor \\log_2 n \\rfloor \\le h \\le n - 1 \\quad (n \\ge 1)",
+      "symbols": [
+        {"symbol": "h", "meaning": "height (in edges) of an n-node binary tree", "unit": "edges"},
+        {"symbol": "n", "meaning": "number of nodes in the binary tree", "unit": "nodes"}
+      ]
+    }
+  ],
+  "references": [
+    "cormen2022introduction",
+    "knuth1997taocp1",
+    "mit6006s2020",
+    "lehman2015mathcs",
+    "erickson2019algorithms",
+    "black2020dads",
+    "shaffer2013dsa",
+    "python3docs_heapq",
+    "munir2024matdis",
+    "cs2023curricula"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Preliminary research draft; independent human scientific review and formal rights clearance are pending.",
+      "Official validation against commit 16d090220a187edf243872b5ce0cd663b1ad7dd5 concept.schema.v1.1.0.json and AZWORXSCIENCE/core/validator.py has not been executed.",
+      "Standalone exported repository files have not yet been executed in CI; 22 sandbox checks ran in Python 3.11.8 Linux x86_64."
+    ]
+  },
+  "evidence": [
+    "evidence.md",
+    "examples.py",
+    "test_cases.json"
+  ]
+}
