@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.1.0",
+  "id": "computer-science.data-structures.linear",
+  "title": "Linear Data Structures",
+  "domain": "computer-science",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "computer-science.algorithms.algorithm-design",
+    "computer-science.algorithms.complexity"
+  ],
+  "learning_objectives": [
+    "Distinguish an Abstract Data Type (ADT) behavioral specification from concrete memory-level data structure implementations.",
+    "Compare contiguous memory layouts (static arrays, dynamic arrays, circular buffers) with pointer-linked node allocations (singly and doubly linked lists).",
+    "Implement and analyze Stack (LIFO), Queue (FIFO), and Deque ADTs across multiple backing representations.",
+    "Derive worst-case and amortized operation complexities under explicit implementation assumptions (including tail pointers and doubling growth).",
+    "Apply aggregate and potential-function amortized analysis to prove O(1) amortized append cost for geometrically resized dynamic arrays.",
+    "Select appropriate linear data structures for concrete workloads based on access, insertion, deletion, and memory-locality trade-offs."
+  ],
+  "assumptions": [
+    "Memory addressing follows the word-RAM model where pointer dereferencing and base-plus-offset address calculation take O(1) time.",
+    "Dynamic array amortized analysis assumes geometric capacity doubling (factor 2) starting from capacity >= 1 without shrinking.",
+    "Complexity comparisons explicitly state whether linked lists maintain a tail pointer and whether insertion/deletion receives a direct node reference or an integer index.",
+    "Python built-in list is a dynamic array of object references, whereas collections.deque is implemented as a doubly linked block buffer."
+  ],
+  "equations": [
+    {
+      "latex": "\\mathrm{addr}(A[i]) = \\mathrm{base}(A) + i \\cdot s",
+      "symbols": [
+        {"symbol": "A[i]", "meaning": "element at zero-based index i", "unit": "dimensionless"},
+        {"symbol": "base(A)", "meaning": "starting memory address of contiguous array", "unit": "bytes"},
+        {"symbol": "i", "meaning": "integer index in [0, n-1]", "unit": "elements"},
+        {"symbol": "s", "meaning": "fixed element stride size", "unit": "bytes"}
+      ]
+    },
+    {
+      "latex": "\\sum_{i=1}^{n} c_i = n + \\sum_{j=0}^{\\lceil \\log_2 n \\rceil - 1} 2^j < 3n",
+      "symbols": [
+        {"symbol": "c_i", "meaning": "actual element writes on the i-th dynamic array append", "unit": "writes"},
+        {"symbol": "n", "meaning": "total number of sequential append operations", "unit": "operations"}
+      ]
+    },
+    {
+      "latex": "\\hat{c}_i = c_i + \\Phi(D_i) - \\Phi(D_{i-1}), \\quad \\Phi(D) = 2n - c",
+      "symbols": [
+        {"symbol": "\\hat{c}_i", "meaning": "amortized cost of the i-th operation", "unit": "writes"},
+        {"symbol": "\\Phi(D)", "meaning": "potential function measuring stored credit", "unit": "writes"},
+        {"symbol": "c", "meaning": "allocated buffer capacity", "unit": "slots"}
+      ]
+    }
+  ],
+  "references": [
+    "cormen2022introduction",
+    "knuth1997taocp1",
+    "tarjan1985amortized",
+    "mit6006s2020",
+    "black2020dads",
+    "shaffer2013dsa",
+    "python3docs_collections",
+    "cs2023curricula"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Preliminary research draft; independent human scientific review and formal rights clearance are pending.",
+      "Official validation against commit 16d090220a187edf243872b5ce0cd663b1ad7dd5 concept.schema.v1.1.0.json and AZWORXSCIENCE/core/validator.py has not been executed.",
+      "Standalone exported repository files have not yet been executed in CI; 18 sandbox checks ran in Python 3.11.8 Linux x86_64."
+    ]
+  },
+  "evidence": [
+    "evidence.md",
+    "examples.py",
+    "test_cases.json"
+  ]
+}

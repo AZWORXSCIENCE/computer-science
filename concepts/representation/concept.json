@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.1.0",
+  "id": "computer-science.fundamentals.representation",
+  "title": "Data Representation and Computation",
+  "domain": "computer-science",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "math.algebra.linear-equations"
+  ],
+  "learning_objectives": [
+    "Distinguish raw binary data from interpreted information and convert integers between binary, decimal, and hexadecimal positional representations.",
+    "Encode and decode fixed-width unsigned and two's-complement signed integers and detect modular integer overflow.",
+    "Evaluate Boolean logic expressions and construct elementary arithmetic circuits such as a 1-bit full adder from basic logic gates.",
+    "Explain how ASCII, Unicode scalar values, and variable-length UTF-8 byte sequences represent text while rejecting ill-formed encodings.",
+    "Analyze IEEE 754 binary floating-point layout, rounding errors, loss of associativity, and finite-precision limits relative to abstract real numbers.",
+    "Describe abstract computational models (deterministic finite automata and Turing machines) and fundamental limits of digital representation."
+  ],
+  "assumptions": [
+    "A byte consists of exactly 8 bits (1 octet), representing 256 distinct bit patterns.",
+    "Fixed-width integer examples use explicit bit width w >= 2 and modular arithmetic modulo 2^w.",
+    "Floating-point analysis follows IEEE Std 754-2019 binary32 and binary64 interchange formats with default roundTiesToEven rounding.",
+    "Character encoding specifications follow IETF RFC 20 (US-ASCII), RFC 3629, and The Unicode Standard (Versions 17.0.0 and 18.0.0) excluding UTF-16 surrogate code points U+D800..U+DFFF from Unicode scalar values."
+  ],
+  "equations": [
+    {
+      "latex": "N = \\sum_{i=0}^{k-1} d_i b^i, \\quad 0 \\le d_i < b",
+      "symbols": [
+        {"symbol": "N", "meaning": "non-negative integer value", "unit": "dimensionless"},
+        {"symbol": "b", "meaning": "positional radix (base >= 2)", "unit": "dimensionless"},
+        {"symbol": "k", "meaning": "number of positional digits", "unit": "digits"},
+        {"symbol": "d_i", "meaning": "digit at position i", "unit": "dimensionless"}
+      ]
+    },
+    {
+      "latex": "B2T_w(\\vec{x}) = -x_{w-1} 2^{w-1} + \\sum_{i=0}^{w-2} x_i 2^i",
+      "symbols": [
+        {"symbol": "B2T_w", "meaning": "w-bit two's-complement decoding function", "unit": "dimensionless"},
+        {"symbol": "w", "meaning": "fixed register bit width (w >= 2)", "unit": "bits"},
+        {"symbol": "x_i", "meaning": "bit value in {0, 1} at index i", "unit": "bit"}
+      ]
+    },
+    {
+      "latex": "V = (-1)^s \\cdot (1 + f) \\cdot 2^{E - \\mathrm{bias}}",
+      "symbols": [
+        {"symbol": "V", "meaning": "normalized IEEE 754 binary floating-point value", "unit": "dimensionless"},
+        {"symbol": "s", "meaning": "sign bit in {0, 1}", "unit": "bit"},
+        {"symbol": "f", "meaning": "fractional significand in [0, 1)", "unit": "dimensionless"},
+        {"symbol": "E", "meaning": "biased unsigned exponent field", "unit": "dimensionless"},
+        {"symbol": "bias", "meaning": "exponent bias (127 for binary32, 1023 for binary64)", "unit": "dimensionless"}
+      ]
+    }
+  ],
+  "references": [
+    "bryant2016csapp",
+    "ieee754_2019",
+    "goldberg1991floating",
+    "shannon1938symbolic",
+    "shannon1948mathematical",
+    "cerf1969rfc20",
+    "yergeau2003rfc3629",
+    "unicode_v17",
+    "unicode2026v18",
+    "turing1937computable",
+    "sipser2013computation",
+    "python3docs_float",
+    "cs2023curricula"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Preliminary research draft; independent human scientific review and formal rights clearance are pending.",
+      "Official validation against commit 16d090220a187edf243872b5ce0cd663b1ad7dd5 concept.schema.v1.1.0.json and AZWORXSCIENCE/core/validator.py has not been executed.",
+      "Standalone exported repository files have not yet been executed in CI; 44 sandbox checks ran in Python 3.11.8 Linux x86_64."
+    ]
+  },
+  "evidence": [
+    "evidence.md",
+    "examples.py",
+    "test_cases.json"
+  ]
+}

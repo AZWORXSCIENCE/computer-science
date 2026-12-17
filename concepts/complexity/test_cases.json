@@ -1,0 +1,40 @@
+{
+  "concept_id": "computer-science.algorithms.complexity",
+  "version": "0.1.0",
+  "execution_status": {
+    "research_sandbox_executed": true,
+    "sandbox_environment": "Python 3.11.8 Linux-4.19.0-gvisor-x86_64",
+    "sandbox_passed": 23,
+    "sandbox_total": 23,
+    "standalone_repo_ci_executed": false
+  },
+  "numerical_tolerance_policy": {
+    "operation_counts": "Exact integer equality required (abs_tol = 0).",
+    "average_case_means": "abs_tol = 1e-12 for exact rational means (e.g., 50.5)."
+  },
+  "test_cases": [
+    {"id": "cmp-01", "category": "normal", "function": "constant_lookup", "inputs": {"arr": [10, 20, 30], "index": 2}, "expected": [30, 1]},
+    {"id": "cmp-02", "category": "empty_invalid", "function": "constant_lookup", "inputs": {"arr": [], "index": 0}, "expected_exception": "ValueError"},
+    {"id": "cmp-03", "category": "invalid_oob", "function": "constant_lookup", "inputs": {"arr": [10], "index": 1}, "expected_exception": "IndexError"},
+    {"id": "cmp-04", "category": "boundary", "function": "logarithmic_halving_steps", "inputs": {"n": 1}, "expected": 1},
+    {"id": "cmp-05", "category": "normal", "function": "logarithmic_halving_steps", "inputs": {"n": 16}, "expected": 5},
+    {"id": "cmp-06", "category": "normal", "function": "logarithmic_halving_steps", "inputs": {"n": 1024}, "expected": 11},
+    {"id": "cmp-07", "category": "invalid", "function": "logarithmic_halving_steps", "inputs": {"n": 0}, "expected_exception": "ValueError"},
+    {"id": "cmp-08", "category": "empty", "function": "linear_scan_search", "inputs": {"arr": [], "target": 5}, "expected": {"index": -1, "comparisons": 0}},
+    {"id": "cmp-09", "category": "best_case", "function": "linear_scan_search", "inputs": {"arr": [7, 8, 9], "target": 7}, "expected": {"index": 0, "comparisons": 1}},
+    {"id": "cmp-10", "category": "worst_case", "function": "linear_scan_search", "inputs": {"arr": [7, 8, 9], "target": 42}, "expected": {"index": -1, "comparisons": 3}},
+    {"id": "cmp-11", "category": "average_uniform", "function": "linear_search_case_analysis", "inputs": {"n": 100}, "expected": {"best_present": 1, "worst_present": 100, "worst_absent": 100, "average_present_empirical": 50.5, "average_present_analytical": 50.5}},
+    {"id": "cmp-12", "category": "normal", "function": "linearithmic_merge_operations", "inputs": {"n": 16}, "expected": 64, "reference": "16 * log2(16) = 64"},
+    {"id": "cmp-13", "category": "single_element", "function": "linearithmic_merge_operations", "inputs": {"n": 1}, "expected": 0},
+    {"id": "cmp-14", "category": "empty", "function": "linearithmic_merge_operations", "inputs": {"n": 0}, "expected": 0},
+    {"id": "cmp-15", "category": "empty", "function": "quadratic_unique_pairs_count", "inputs": {"arr": []}, "expected": {"n": 0, "comparisons": 0, "equal_pairs": 0}},
+    {"id": "cmp-16", "category": "single_element", "function": "quadratic_unique_pairs_count", "inputs": {"arr": [5]}, "expected": {"n": 1, "comparisons": 0, "equal_pairs": 0}},
+    {"id": "cmp-17", "category": "duplicates", "function": "quadratic_unique_pairs_count", "inputs": {"arr": [2, 3, 2, 2]}, "expected": {"n": 4, "comparisons": 6, "equal_pairs": 3}},
+    {"id": "cmp-18", "category": "normal", "function": "exponential_subset_count", "inputs": {"n": 10}, "expected": 1024, "reference": "2^10"},
+    {"id": "cmp-19", "category": "boundary", "function": "exponential_subset_count", "inputs": {"n": 0}, "expected": 1},
+    {"id": "cmp-20", "category": "invalid_bound", "function": "exponential_subset_count", "inputs": {"n": 21}, "expected_exception": "ValueError"},
+    {"id": "cmp-21", "category": "tradeoff", "function": "fibonacci_tradeoff_compare", "inputs": {"n": 15}, "expected": {"iterative_O1_space": {"value": 610, "additions": 14, "aux_vars": 2}, "memoized_On_space": {"value": 610, "calls": 29, "table_entries": 16}, "naive_recursive": {"value": 610, "calls": 1973, "max_stack_depth": 15}}},
+    {"id": "cmp-22", "category": "tradeoff_no_dup", "function": "has_duplicate_comparison_n50", "inputs": {"n": 50}, "expected": {"quadratic": [false, 1225], "hashset": [false, 50, 50]}},
+    {"id": "cmp-23", "category": "tradeoff_with_dup", "function": "has_duplicate_comparison", "inputs": {"arr": [1, 2, 3, 2]}, "expected": {"quadratic_found": true, "hashset_found": true}}
+  ]
+}

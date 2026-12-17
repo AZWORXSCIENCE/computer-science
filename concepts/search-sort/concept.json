@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.1.0",
+  "id": "computer-science.algorithms.search-sort",
+  "title": "Searching and Sorting",
+  "domain": "computer-science",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "computer-science.data-structures.linear",
+    "computer-science.algorithms.complexity"
+  ],
+  "learning_objectives": [
+    "Formulate searching and sorting problems formally, including sorted-output and multiset-permutation postconditions.",
+    "Implement and prove correctness and complexity of linear search and binary search, including explicit sorted-order and O(1) random-access requirements.",
+    "Implement, verify, and compare Bubble Sort, Selection Sort, Insertion Sort, Merge Sort, Quicksort, and Heapsort across best, average, and worst cases.",
+    "Define sorting stability and in-place execution and identify which algorithms preserve equal-key ordering or achieve O(1)/O(log n) auxiliary memory.",
+    "Derive the Omega(n log n) decision-tree lower bound for comparison-based sorting under explicit model assumptions.",
+    "Evaluate practical trade-offs demonstrating why no single searching or sorting algorithm is universally optimal across all inputs and environments."
+  ],
+  "assumptions": [
+    "Keys support a consistent total order (<=) evaluable in O(1) time in the word-RAM model.",
+    "Binary search requires both a non-decreasing sorted sequence and O(1) random-access indexing.",
+    "Quicksort expected O(n log n) analysis assumes either uniformly random input permutations or independent uniformly random pivot selection.",
+    "The Omega(n log n) sorting lower bound applies strictly to comparison-based algorithms whose decisions rely solely on pairwise key comparisons."
+  ],
+  "equations": [
+    {
+      "latex": "m = \\mathrm{lo} + \\lfloor (\\mathrm{hi} - \\mathrm{lo}) / 2 \\rfloor",
+      "symbols": [
+        {"symbol": "m", "meaning": "overflow-safe midpoint index", "unit": "index"},
+        {"symbol": "lo", "meaning": "inclusive lower search bound", "unit": "index"},
+        {"symbol": "hi", "meaning": "inclusive upper search bound", "unit": "index"}
+      ]
+    },
+    {
+      "latex": "h \\ge \\lceil \\log_2(n!) \\rceil = n \\log_2 n - \\frac{n}{\\ln 2} + \\Theta(\\log n) = \\Omega(n \\log n)",
+      "symbols": [
+        {"symbol": "h", "meaning": "worst-case pairwise comparisons in any comparison sort decision tree", "unit": "comparisons"},
+        {"symbol": "n", "meaning": "number of distinct sortable elements", "unit": "elements"}
+      ]
+    }
+  ],
+  "references": [
+    "cormen2022introduction",
+    "knuth1998taocp3",
+    "hoare1962quicksort",
+    "williams1964heapsort",
+    "floyd1964treesort",
+    "mit6006s2020",
+    "black2020dads",
+    "shaffer2013dsa",
+    "python3docs_sorting",
+    "python3docs_bisect",
+    "cs2023curricula"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Preliminary research draft; independent human scientific review and formal rights clearance are pending.",
+      "Official validation against commit 16d090220a187edf243872b5ce0cd663b1ad7dd5 concept.schema.v1.1.0.json and AZWORXSCIENCE/core/validator.py has not been executed.",
+      "Standalone exported repository files have not yet been executed in CI; 63 sandbox checks ran in Python 3.11.8 Linux x86_64."
+    ]
+  },
+  "evidence": [
+    "evidence.md",
+    "examples.py",
+    "test_cases.json"
+  ]
+}

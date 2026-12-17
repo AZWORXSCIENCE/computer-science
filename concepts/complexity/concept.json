@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.1.0",
+  "id": "computer-science.algorithms.complexity",
+  "title": "Time and Space Complexity",
+  "domain": "computer-science",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "computer-science.algorithms.algorithm-design",
+    "math.functions.linear-functions"
+  ],
+  "learning_objectives": [
+    "Define input size and specify the Random-Access Machine (RAM) cost model for machine-independent operation counting.",
+    "Distinguish mathematical time and auxiliary space complexity from empirical wall-clock execution time.",
+    "Apply formal definitions of Big O, Big Omega, and Big Theta notation to classify constant, logarithmic, linear, linearithmic, polynomial, and exponential growth rates.",
+    "Perform best-case, worst-case, and distribution-explicit average-case complexity analyses.",
+    "Solve introductory divide-and-conquer recurrences using substitution, recursion trees, and the Master Theorem.",
+    "Evaluate concrete time-space trade-offs and articulate structural limitations of asymptotic analysis."
+  ],
+  "assumptions": [
+    "Time and space counts follow the deterministic word-RAM model where primitive arithmetic, indexing, and comparison operations on w-bit words (w >= log2(n)) cost O(1) time.",
+    "Auxiliary space excludes the read-only input buffer and measures extra working memory plus call-stack frames.",
+    "Average-case claims require an explicitly declared input probability distribution (e.g., uniform 1/n distribution over present keys for linear search).",
+    "For arbitrary-precision integer arithmetic (e.g., Fibonacci numbers F(n) with Theta(n) bits), bit-complexity exceeds unit-cost word-RAM step counts."
+  ],
+  "equations": [
+    {
+      "latex": "f(n) = O(g(n)) \\iff \\exists c > 0,\\; n_0 > 0 : \\forall n \\ge n_0,\\; 0 \\le f(n) \\le c\\,g(n)",
+      "symbols": [
+        {"symbol": "f(n)", "meaning": "non-negative resource cost function", "unit": "operations"},
+        {"symbol": "g(n)", "meaning": "asymptotic upper-bound reference function", "unit": "operations"},
+        {"symbol": "c", "meaning": "positive constant factor independent of n", "unit": "dimensionless"},
+        {"symbol": "n_0", "meaning": "asymptotic threshold input size", "unit": "items"}
+      ]
+    },
+    {
+      "latex": "f(n) = \\Theta(g(n)) \\iff \\exists c_1, c_2 > 0,\\; n_0 > 0 : \\forall n \\ge n_0,\\; 0 \\le c_1 g(n) \\le f(n) \\le c_2 g(n)",
+      "symbols": [
+        {"symbol": "c_1", "meaning": "positive lower constant factor", "unit": "dimensionless"},
+        {"symbol": "c_2", "meaning": "positive upper constant factor", "unit": "dimensionless"},
+        {"symbol": "n", "meaning": "problem input size", "unit": "items"}
+      ]
+    },
+    {
+      "latex": "T(n) = a\\,T(n/b) + f(n), \\quad a \\ge 1,\\; b > 1",
+      "symbols": [
+        {"symbol": "T(n)", "meaning": "total algorithmic work on size n", "unit": "operations"},
+        {"symbol": "a", "meaning": "number of recursive subproblems", "unit": "dimensionless"},
+        {"symbol": "b", "meaning": "subproblem size reduction factor", "unit": "dimensionless"},
+        {"symbol": "f(n)", "meaning": "divide and combine cost outside recursive calls", "unit": "operations"}
+      ]
+    }
+  ],
+  "references": [
+    "cormen2022introduction",
+    "knuth1976bigomicron",
+    "mit6006s2020",
+    "lehman2015mathcs",
+    "black2020dads",
+    "shaffer2013dsa",
+    "sipser2013computation",
+    "cs2023curricula"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Preliminary research draft; independent human scientific review and formal rights clearance are pending.",
+      "Official validation against commit 16d090220a187edf243872b5ce0cd663b1ad7dd5 concept.schema.v1.1.0.json and AZWORXSCIENCE/core/validator.py has not been executed.",
+      "Standalone exported repository files have not yet been executed in CI; 23 sandbox checks ran in Python 3.11.8 Linux x86_64."
+    ]
+  },
+  "evidence": [
+    "evidence.md",
+    "examples.py",
+    "test_cases.json"
+  ]
+}
